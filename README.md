@@ -20,7 +20,7 @@ Being happy is not an option. Landing that job is not an option.
 
 So, as I said earlier, this **will** be the road I will go through to achieve the goal: that first tech job. I'm not looking for anything fancy, just a job to put my knowledge to use.
 
-What is the goal, you say? Oh, wait...
+That's it. But it deserves a specific part on this README. So...
 
 ## The goal
 
