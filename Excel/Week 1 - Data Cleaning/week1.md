@@ -46,6 +46,8 @@ This video explains like a guideline to clean a dataset. It proposes a few steps
 4. Clean and standarize your dataset: Here we will put that plan in action using excel, SQL, Python, etc
 5. Validate the data: Make sure that the data is not broken by accident. We can do the same step 1 and compare the number of rows, columns, distribution, unique valies, compare values with business logic.
 
+With this I think it's good for today. It was almost 2 hours. 
+
 ## Anna's Hummingbird
 <img width="958" height="1024" alt="image" src="https://github.com/user-attachments/assets/8989f50e-17a3-482f-87d8-550b8b9a9f02" />
 
