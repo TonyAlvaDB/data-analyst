@@ -33,6 +33,8 @@ Now, I'll see [this vide](https://www.youtube.com/watch?v=WpX2F2BS3Qc) about dat
 ### 18:26
 I stopped the video to put this snip here. It's the Data Cleaning Cycle. It's very important to remember this
 
+<img width="508" height="389" alt="image" src="https://github.com/user-attachments/assets/d345ec0a-a62a-401a-9250-2e9c3215f439" />
+
 ## Anna's Hummingbird
 <img width="958" height="1024" alt="image" src="https://github.com/user-attachments/assets/8989f50e-17a3-482f-87d8-550b8b9a9f02" />
 
