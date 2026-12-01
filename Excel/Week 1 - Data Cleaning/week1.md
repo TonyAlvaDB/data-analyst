@@ -31,9 +31,20 @@ I deleted 604 rows, representing 4.8% of the total of rows on the original file
 Now, I'll see [this vide](https://www.youtube.com/watch?v=WpX2F2BS3Qc) about data cleaning to reinforce the concepts and see another perspective.
 
 ### 18:26
-I stopped the video to put this snip here. It's the Data Cleaning Cycle. It's very important to remember this
+I stopped the video to put this snip here. It's the Data Cleaning Cycle. It's very important to remember this. Es un ciclo porque se debe seguir haciendo, no es un proceso que se termina
 
 <img width="508" height="389" alt="image" src="https://github.com/user-attachments/assets/d345ec0a-a62a-401a-9250-2e9c3215f439" />
+
+### 18:31
+Video was amazing. It explained what Data Cleaning is. It's just taking the data and cleaning mistakes, incorrect information and else. The important part of this is the last point, the Data Cleaning Cycle. It's like a guide that we can use to clean the data. It's not perfect, we can use it like this or change the order of things, but the important part is that it's a cycle, you start over again and again. Now I'll watch [this video](https://www.youtube.com/watch?v=xRJg4PMdyjw) that's about a data cleaning framework
+
+### 18:50
+This video explains like a guideline to clean a dataset. It proposes a few steps:
+1. Understanding the dataset: Make a mental map of the dataset. Things like the structure of the dataset (What is the shape?, What are the different data types?). Or looking the rows and columns (What does each row represent?, What does each column represent? Are there any strange values?). Also basic summaries (What are the distribution of the number columns?, What are the unique values of the text columns?)
+2. Identify the problems: Now that we understood the dataset, we can see the problems that the dataset might have. For example, data types (Are those the right datatypes?). Columns and Rows(Are there missing values?, Is there a duplicated data?). Values(Are there values that look unusual or worth investigating?, Are there any inconsistencies in categorical data?)
+3. Decide and solutions: Here we will plan on what to do to solve the problems we identified. Thinks like: What data types should the columns be? How are you going to handle outliers? Do you need to standarize any categorical or string values? Are you going to dropp missing values or try to impute values? How are you going to hande duplicate values?
+4. Clean and standarize your dataset: Here we will put that plan in action using excel, SQL, Python, etc
+5. Validate the data: Make sure that the data is not broken by accident. We can do the same step 1 and compare the number of rows, columns, distribution, unique valies, compare values with business logic.
 
 ## Anna's Hummingbird
 <img width="958" height="1024" alt="image" src="https://github.com/user-attachments/assets/8989f50e-17a3-482f-87d8-550b8b9a9f02" />
