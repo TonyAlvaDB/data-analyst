@@ -27,6 +27,12 @@ So, I finished the data cleaning on this dataset. What I did is this:
 
 I deleted 604 rows, representing 4.8% of the total of rows on the original file
 
+### 18:22
+Now, I'll see [this vide](https://www.youtube.com/watch?v=WpX2F2BS3Qc) about data cleaning to reinforce the concepts and see another perspective.
+
+### 18:26
+I stopped the video to put this snip here. It's the Data Cleaning Cycle. It's very important to remember this
+
 ## Anna's Hummingbird
 <img width="958" height="1024" alt="image" src="https://github.com/user-attachments/assets/8989f50e-17a3-482f-87d8-550b8b9a9f02" />
 
