@@ -157,3 +157,5 @@ LIMIT 5
 And that is it for the first type of EDA I see in this roadmap.
 
 ## Here's a Kiwi
+<img width="611" height="502" alt="image" src="https://github.com/user-attachments/assets/bd852512-f4b2-448a-b1db-b9c06c3f9b4a" />
+
