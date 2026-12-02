@@ -145,3 +145,24 @@ GROUP BY store
 ORDER BY 1
 ;
 
+# Ranking 
+# Here we will rank dimension by aggregate measure. For this we will use window functions
+# Top 5 stores by total sales
+SELECT
+	Store,
+    ROUND(SUM(Weekly_Sales), 2) total_weekly_sales,
+    ROW_NUMBER() OVER(ORDER BY ROUND(SUM(Weekly_Sales), 2) DESC) AS rank_by_total_sales
+FROM walmart_sales.walmart_sales
+GROUP BY Store
+LIMIT 5
+;
+
+# Botom 5 dates by AVG sales
+SELECT
+	STR_TO_DATE(Date, "%d-%m-%Y") as week_start_date,
+    ROUND(AVG(Weekly_Sales), 2) as total_weekly_sales,
+    RANK() OVER(ORDER BY ROUND(AVG(Weekly_Sales), 2)) as rank_sales
+FROM walmart_sales.walmart_sales
+GROUP BY week_start_date
+LIMIT 5
+;

@@ -97,3 +97,26 @@ ORDER BY 2 DESC
 ```
 
 It's important to add first the dimension, and then the aggregate. This is so the report is in order. We can also use UNION to do a report
+
+### 18:43
+The last thing is ranking analyzing. In this one we are going to order the alues of dimensions by measure in order to get the top n performers and bottom n performers.
+
+For this we need to Rank dimension by an agregate measure. For example Top 5 Sore by Total Weekly Sales
+
+For this we can be simple and use GROUP BY combined with LIMIT, but it's better to use window functions
+
+```sql
+SELECT
+	Store,
+    ROUND(SUM(Weekly_Sales), 2) total_weekly_sales,
+    ROW_NUMBER() OVER(ORDER BY ROUND(SUM(Weekly_Sales), 2) DESC) AS rank_by_total_sales
+FROM walmart_sales.walmart_sales
+GROUP BY Store
+LIMIT 5
+;
+```
+### 19:17
+
+And that is it for the first type of EDA I see in this roadmap.
+
+## Here's a Kiwi
