@@ -81,4 +81,67 @@ SELECT
 	MAX(Temperature) AS max_temperature,
     MIN(Temperature) AS min_temperature,
     AVG(Temperature) AS avg_temperature
+FROM walmart_sales.walmart_sales;
+
+# An interesting thing that we can do is like a report with all this data
+	SELECT
+		'Weekly Sales Sum',
+		ROUND(SUM(Weekly_Sales), 2) AS measure
+	FROM walmart_sales.walmart_sales
+	UNION
+	SELECT
+		'Weekly Sales Average',
+		ROUND(AVG(Weekly_Sales), 2)
+	FROM walmart_sales.walmart_sales
+UNION
+SELECT
+	'Max Weekly Sales',
+    ROUND(MAX(Weekly_Sales), 2)
 FROM walmart_sales.walmart_sales
+UNION
+SELECT
+	'Min Weekly Sales',
+    ROUND(MIN(Weekly_Sales), 2)
+FROM walmart_sales.walmart_sales;
+
+# Magnitude
+# Here we will compare agregate measures by dimension
+
+# Total sales per store
+SELECT
+	Store,
+	ROUND(SUM(Weekly_Sales), 2) AS total_weekly_sales_by_store
+FROM walmart_sales.walmart_sales
+GROUP BY Store
+ORDER BY 2 DESC
+;
+
+# AVG sales per store
+SELECT
+	Store,
+	ROUND(AVG(Weekly_Sales), 2) AS total_weekly_sales_by_store
+FROM walmart_sales.walmart_sales
+GROUP BY Store
+ORDER BY 2 DESC
+;
+
+# Total sales per Holiday_Flag
+SELECT
+	Holiday_Flag, 
+    ROUND(SUM(Weekly_Sales), 2) AS sales_by_holiday_flag
+FROM walmart_sales.walmart_sales
+GROUP BY Holiday_Flag
+ORDER BY 2 DESC
+;
+
+# AVG, MIN and MAX temperature by store
+SELECT
+	Store,
+    ROUND(AVG(Temperature), 2) AS avg_temperature_per_store,
+    ROUND(MIN(Temperature), 2) AS min_temperature_per_store,
+    ROUND(MAX(Temperature), 2) AS max_temperature_per_store
+FROM walmart_sales.walmart_sales
+GROUP BY store
+ORDER BY 1
+;
+

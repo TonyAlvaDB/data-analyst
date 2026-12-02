@@ -78,3 +78,22 @@ And like this we get a nice report. We can use infinite number of unions to get 
 ### 17:53
 I'm getting someting to eat. I need to have like 221 carbs in dinner. Send help
 
+### 18:06
+I'm making soup. It will take a long tome so I'm back.
+
+### 18:07
+Now, we are going to do magnitude analizing. Here we will compare measure values by categories. It help us understand the importance of different categories.  
+
+The formula for this is aggregatefunction by dimension. For example total Weekly_Sales by Store
+
+```sql
+SELECT
+	Store,
+	ROUND(SUM(Weekly_Sales), 2) AS total_weekly_sales_by_store
+FROM walmart_sales.walmart_sales
+GROUP BY Store
+ORDER BY 2 DESC
+;
+```
+
+It's important to add first the dimension, and then the aggregate. This is so the report is in order. We can also use UNION to do a report
