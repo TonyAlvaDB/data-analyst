@@ -35,6 +35,9 @@ The first thing that we can do when we get a database is explore the database
 
 As stated above, this dataset is just 1 table, and we have 7 different columns. Wehave 3 dimensions and 4 measures. Right now we have no views, it's a simple dataset.
 
+<img width="619" height="123" alt="image" src="https://github.com/user-attachments/assets/4a27088a-1871-457a-be81-21f110309dd7" />
+
+
 ### 17:07
 
 The second thing that we can do is a Dimensions Exploration. So, here we are trying to identify the unique values (or categories) in each dimension. The goal is to recognize how the data might be grouped or segmented.
@@ -45,6 +48,12 @@ It's important to know how the data is organized.
 
 For this dataset we have 3 dimensions. We have Store (which is a int value, goes from 1 to 45), then Date (this is a Date value and we have values from 2010 to 2012) and finally Holliday_Flag (which is a boolean value)
 
+```sql
+SELECT DISTINCT 
+	Store
+FROM walmart_sales.walmart_sales;
+```
+
 ### 17:11
 
 The third step is to explore dates. Here we are identifying the earliest and latest dates (boundaries). This is to understand the scope of data and the timespan.
@@ -52,6 +61,25 @@ The third step is to explore dates. Here we are identifying the earliest and lat
 For this we can use the MIN/MAX[date]. Then we use the DATEDIFF function to have the timespan
 
 In this case, the Date column was saved as a string, so we can use STR_TO_DATE function to operate this column. 
+
+```sql
+SELECT 
+	MIN(STR_TO_DATE(Date, "%d-%m-%Y")) AS min_date
+FROM walmart_sales.walmart_sales;
+
+SELECT 
+	DATEDIFF(MAX(STR_TO_DATE(Date, "%d-%m-%Y")), MIN(STR_TO_DATE(Date, "%d-%m-%Y"))) AS datediff_dates
+FROM walmart_sales.walmart_sales;
+
+SELECT 
+	TIMESTAMPDIFF(DAY, MIN(STR_TO_DATE(Date, "%d-%m-%Y")), MAX(STR_TO_DATE(Date, "%d-%m-%Y"))) AS datediff_days,
+	TIMESTAMPDIFF(WEEK, MIN(STR_TO_DATE(Date, "%d-%m-%Y")), MAX(STR_TO_DATE(Date, "%d-%m-%Y"))) AS datediff_week,
+    TIMESTAMPDIFF(MONTH, MIN(STR_TO_DATE(Date, "%d-%m-%Y")), MAX(STR_TO_DATE(Date, "%d-%m-%Y"))) AS datediff_month,
+	TIMESTAMPDIFF(YEAR, MIN(STR_TO_DATE(Date, "%d-%m-%Y")), MAX(STR_TO_DATE(Date, "%d-%m-%Y"))) AS datediff_year
+FROM walmart_sales.walmart_sales;
+```
+<img width="410" height="105" alt="image" src="https://github.com/user-attachments/assets/e4b1b8f7-7f97-4575-b786-b21fa3921133" />
+
 
 ### 17:34
 The fourth step is to explore measures. In here we are going to calculate the key metrics of the business (Big Numbers) - Highest level of aggregation | lowest level of details
@@ -74,6 +102,9 @@ FROM walmart_sales.walmart_sales;
 ```
 
 And like this we get a nice report. We can use infinite number of unions to get a report
+
+<img width="263" height="120" alt="image" src="https://github.com/user-attachments/assets/5e610e5d-11d4-40ee-b004-5d747c1beca6" />
+
 
 ### 17:53
 I'm getting someting to eat. I need to have like 221 carbs in dinner. Send help
@@ -98,6 +129,9 @@ ORDER BY 2 DESC
 
 It's important to add first the dimension, and then the aggregate. This is so the report is in order. We can also use UNION to do a report
 
+<img width="279" height="201" alt="image" src="https://github.com/user-attachments/assets/f1af644b-e5b7-447b-b598-3e0e1596aa33" />
+
+
 ### 18:43
 The last thing is ranking analyzing. In this one we are going to order the alues of dimensions by measure in order to get the top n performers and bottom n performers.
 
@@ -115,6 +149,9 @@ GROUP BY Store
 LIMIT 5
 ;
 ```
+
+<img width="354" height="133" alt="image" src="https://github.com/user-attachments/assets/7ce3f938-5234-496a-9991-dada54fe732b" />
+
 ### 19:17
 
 And that is it for the first type of EDA I see in this roadmap.
